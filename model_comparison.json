@@ -1,0 +1,26 @@
+[
+  {
+    "Model": "Logistic Regression",
+    "Accuracy": 0.8055,
+    "Precision": 0.6572,
+    "Recall": 0.5588,
+    "F1": 0.604,
+    "ROC_AUC": 0.8419
+  },
+  {
+    "Model": "Decision Tree",
+    "Accuracy": 0.7913,
+    "Precision": 0.6342,
+    "Recall": 0.5053,
+    "F1": 0.5625,
+    "ROC_AUC": 0.8351
+  },
+  {
+    "Model": "kNN",
+    "Accuracy": 0.7651,
+    "Precision": 0.5556,
+    "Recall": 0.5749,
+    "F1": 0.565,
+    "ROC_AUC": 0.8049
+  }
+]
