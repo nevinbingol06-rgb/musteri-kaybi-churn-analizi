@@ -23,3 +23,4 @@ python churn_analysis.py
 ![Akış Şeması](docs/akis_semasi.png)
 
 
+
