@@ -21,5 +21,4 @@ python churn_analysis.py
 ![Metrik Karşılaştırması](outputs/metrics_comparison.png)
 ![Karmaşıklık Matrisleri](outputs/confusion_matrices.png)
 
-![Metrik Karşılaştırması](metrics_comparison.png)
-![Karmaşıklık Matrisleri](confusion_matrisleri.png)
+
