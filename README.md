@@ -18,9 +18,8 @@ python churn_analysis.py
 | Decision Tree | 0.7913 | 0.6342 | 0.5053 | 0.5625 | 0.8351 |
 
 ## Görseller
-![Metrik Karşılaştırması](metrics_comparison.png)
-![Karmaşıklık Matrisleri](confusion_matrisleri.png)
-
+![Metrik Karşılaştırması](outputs/metrics_comparison.png)
+![Karmaşıklık Matrisleri](outputs/confusion_matrices.png)
 
 ![Metrik Karşılaştırması](metrics_comparison.png)
 ![Karmaşıklık Matrisleri](confusion_matrisleri.png)
