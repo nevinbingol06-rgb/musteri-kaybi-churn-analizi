@@ -1,6 +1,26 @@
 # Müşteri Kaybı (Churn) Sınıflandırması
 
-Açık kaynaklı telekom müşteri kaybı veri seti üzerinde **Logistic Regression**, **Decision Tree** ve **kNN** modellerinin karşılaştırılması.
+IBM Telco Customer Churn veri seti üzerinde **Logistic Regression**, **Decision Tree** ve **kNN** modellerinin karşılaştırılması.
 
-- Veri kaynağı: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv (Erişim: 25 Aralık 2026)
-- Çalıştırma: `pip install -r requirements.txt` ardından `python churn_analysis.py`
+- Veri kaynağı: https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+- Kurulum ve çalıştırma:
+
+```bash
+pip install -r requirements.txt
+python churn_analysis.py
+```
+## Model Karşılaştırma Sonuçları
+
+| Model | Accuracy | Precision | Recall | F1 | ROC_AUC |
+|---|---:|---:|---:|---:|---:|
+| Logistic Regression | 0.8055 | 0.6572 | 0.5588 | 0.6040 | 0.8419 |
+| kNN | 0.7651 | 0.5556 | 0.5749 | 0.5650 | 0.8049 |
+| Decision Tree | 0.7913 | 0.6342 | 0.5053 | 0.5625 | 0.8351 |
+
+## Görseller
+![Metrik Karşılaştırması](metrics_comparison.png)
+![Karmaşıklık Matrisleri](confusion_matrisleri.png)
+
+
+![Metrik Karşılaştırması](metrics_comparison.png)
+![Karmaşıklık Matrisleri](confusion_matrisleri.png)
