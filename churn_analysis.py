@@ -1,10 +1,12 @@
 import json
 from pathlib import Path
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
     confusion_matrix,
@@ -18,25 +20,28 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.linear_model import LogisticRegression
 
 DATA_URL = (
     "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/"
     "master/data/Telco-Customer-Churn.csv"
 )
+LOCAL_DATA_PATH = Path("Telco-Customer-Churn.csv")
 
 
 def load_data() -> pd.DataFrame:
-    df = pd.read_csv(DATA_URL)
+    if LOCAL_DATA_PATH.exists():
+        df = pd.read_csv(LOCAL_DATA_PATH)
+    else:
+        df = pd.read_csv(DATA_URL)
     df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")
     df = df.drop(columns=["customerID"], errors="ignore")
     df["target"] = (df["Churn"].astype(str).str.strip() == "Yes").astype(int)
     return df.drop(columns=["Churn"])
 
 
-def build_preprocessor(X: pd.DataFrame) -> ColumnTransformer:
-    numeric_cols = X.select_dtypes(include=[np.number]).columns.tolist()
-    categorical_cols = [c for c in X.columns if c not in numeric_cols]
+def build_preprocessor(X_train: pd.DataFrame) -> ColumnTransformer:
+    numeric_cols = X_train.select_dtypes(include=[np.number]).columns.tolist()
+    categorical_cols = [c for c in X_train.columns if c not in numeric_cols]
 
     numeric_pipe = Pipeline(
         steps=[
@@ -82,7 +87,7 @@ def main() -> None:
     for name, clf in models.items():
         pipe = Pipeline(
             steps=[
-                ("prep", build_preprocessor(X)),
+                ("prep", build_preprocessor(X_train)),
                 ("model", clf),
             ]
         )
@@ -103,16 +108,18 @@ def main() -> None:
         cms[name] = confusion_matrix(y_test, preds)
 
     results_df = pd.DataFrame(rows).sort_values(by="F1", ascending=False)
+    sorted_rows = results_df.to_dict(orient="records")
+
     results_df.to_csv(out_dir / "model_comparison.csv", index=False)
     (out_dir / "model_comparison.json").write_text(
-        json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8"
+        json.dumps(sorted_rows, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
     md_lines = [
         "| Model | Accuracy | Precision | Recall | F1 | ROC_AUC |",
         "|---|---:|---:|---:|---:|---:|",
     ]
-    for r in rows:
+    for r in sorted_rows:
         md_lines.append(
             f"| {r['Model']} | {r['Accuracy']} | {r['Precision']} | "
             f"{r['Recall']} | {r['F1']} | {r['ROC_AUC']} |"
@@ -120,7 +127,9 @@ def main() -> None:
     (out_dir / "model_comparison.md").write_text("\n".join(md_lines), encoding="utf-8")
 
     fig, ax = plt.subplots(figsize=(9, 5))
-    plot_df = results_df.set_index("Model")[["Accuracy", "Precision", "Recall", "F1", "ROC_AUC"]]
+    plot_df = results_df.set_index("Model")[
+        ["Accuracy", "Precision", "Recall", "F1", "ROC_AUC"]
+    ]
     plot_df.plot(kind="bar", ax=ax)
     ax.set_ylim(0, 1.05)
     ax.set_title("Model Karsilastirma Metrikleri")
@@ -136,9 +145,11 @@ def main() -> None:
         ax.set_title(name)
         ax.set_xlabel("Tahmin")
         ax.set_ylabel("Gercek")
+        thresh = cm.max() / 2.0
         for i in range(cm.shape[0]):
             for j in range(cm.shape[1]):
-                ax.text(j, i, str(cm[i, j]), ha="center", va="center", color="black")
+                text_color = "white" if cm[i, j] > thresh else "black"
+                ax.text(j, i, str(cm[i, j]), ha="center", va="center", color=text_color)
     plt.tight_layout()
     plt.savefig(out_dir / "confusion_matrices.png", dpi=150)
     plt.close()
