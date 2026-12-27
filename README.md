@@ -20,7 +20,7 @@ python churn_analysis.py
 ## Görseller
 ![Metrik Karşılaştırması](outputs/metrics_comparison.png)
 ![Karmaşıklık Matrisleri](outputs/confusion_matrices.png)
-![Akış Şeması](docs/akis_semasi.png)
+![Akış Şeması](docs/M%C3%BC%C5%9Fteri%20Kayb%C4%B1%20Tahmin%20Ak%C4%B1%C5%9F%20%C5%9Eemas%C4%B1.png)
 
 ## Sınırlılıklar
 
