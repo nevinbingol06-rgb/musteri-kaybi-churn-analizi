@@ -1,0 +1,33 @@
+[Başlangıç: Ham Müşteri Kaybı (Churn) Veri Seti]
+                        │
+                        ▼
+[Veri Yükleme & Keşifsel Analiz (EDA)]
+  • Eksik değer, aykırı değer ve sınıf dağılımı kontrolü
+                        │
+                        ▼
+[Veri Ön İşleme (Preprocessing)]
+  • Kategorik değişken kodlama (Encoding)
+  • Sayısal ölçekleme (Scaling - özellikle kNN için)
+  • Özellik seçimi / temizleme
+                        │
+                        ▼
+[Eğitim / Test Ayrımı (Train-Test Split)]
+  • örn. %80 Eğitim / %20 Test (stratified)
+                        │
+        ┌───────────────┼───────────────┐
+        ▼               ▼               ▼
+[Lojistik Regresyon] [Karar Ağaçları]   [kNN]
+  • Model Eğitimi    • Model Eğitimi  • Model Eğitimi
+        └───────────────┼───────────────┘
+                        ▼
+[Test Seti Üzerinde Tahmin & Değerlendirme]
+  • Accuracy, Precision, Recall, F1, ROC-AUC
+  • Confusion Matrix üretimi
+                        │
+                        ▼
+[Model Karşılaştırma & Raporlama]
+  • model_comparison.csv / .json
+  • outputs/ grafikleri ve README.md / NOTLAR.md
+                        │
+                        ▼
+                    [Bitiş]
