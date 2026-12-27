@@ -21,6 +21,12 @@ python churn_analysis.py
 ![Metrik Karşılaştırması](outputs/metrics_comparison.png)
 ![Karmaşıklık Matrisleri](outputs/confusion_matrices.png)
 
+## Sınırlılıklar
+
+- **Veri seti kapsamı:** IBM Telco Customer Churn verisi tek bir telekom senaryosuna aittir; farklı sektörlere veya güncel müşteri davranışlarına doğrudan genellenmeyebilir.
+- **Sınıf dengesizliği ve Recall:** Kayıp (Churn) sınıfı azınlıkta olduğu için modellerin genel doğruluğu (özellikle Logistic Regression'da 0.8055) yüksek görünse de kayıp müşteriyi yakalama (Recall) değeri sınırlı kalmıştır.
+- **Optimizasyon ve doğrulama:** Modeller temel ayarlarla çalıştırılmıştır; kapsamlı hiperparametre araması (`GridSearchCV`), çapraz doğrulama veya ileri topluluk (ensemble) modelleri dahil edilmemiştir.
+
 
 
 
