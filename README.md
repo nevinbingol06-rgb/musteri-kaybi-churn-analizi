@@ -47,6 +47,7 @@ Sonuçlar outputs/model_comparison.csv ve outputs/model_comparison.json dosyalar
 | Logistic Regression | 0.8055 | 0.6572 | 0.5588 | 0.6040 | 0.8419 |
 | kNN | 0.7651 | 0.5556 | 0.5749 | 0.5650 | 0.8049 |
 | Decision Tree | 0.7913 | 0.6342 | 0.5053 | 0.5625 | 0.8351 |
+
 En iyi genel model: Logistic Regression (Accuracy, Precision, F1 ve ROC-AUC'de birinci).
 En yüksek Recall: kNN (0.5749, TP=215, FN=159); ayrılacak müşterileri en yüksek oranda yakalar ancak yanlış alarm sayısı (FP=172) daha yüksektir.
 En düşük Recall: Decision Tree (0.5053, TP=189, FN=185).
